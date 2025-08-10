@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: crm-flora-pura-api
+    runtime: python
+    branch: main
+    buildCommand: |
+      pip install -r requirements.txt
+      alembic upgrade head
+      python seed_admin.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 120
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: http://localhost:5173,https://florapura-rn.com.br
+    autoDeploy: true
